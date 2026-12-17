@@ -40,7 +40,7 @@ function formatDate(date) {
 
 function formatCurrency(amount) {
   const num = Number(amount) || 0;
-  return '₹ ' + num.toLocaleString('en-IN', {
+  return num.toLocaleString('en-IN', {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   });
@@ -292,33 +292,7 @@ function generateFeeReceiptPDFBuffer(receipt) {
         currentY += remarksH;
       }
 
-      currentY += 20;
-
-      // ── 8. TERMS / UNDERTAKING ──
-      const termsH = 40;
-      doc.rect(margin, currentY, contentW - 200, termsH).fill(COLORS.lightBg);
-      doc.rect(margin, currentY, contentW - 200, termsH).stroke(COLORS.lineLight);
-
-      doc.fillColor(COLORS.textMuted).fontSize(7.5).font('Helvetica')
-        .text('Terms & Conditions:', margin + 8, currentY + 6)
-        .text('• Fees once paid are non-refundable and non-transferable under any circumstances.\n• This is an official receipt manually recorded by Burhani Tutorials administration.', margin + 8, currentY + 16, { width: contentW - 220, lineGap: 2 });
-
-      // ── 9. ADMIN SIGNATURE ──
-      const sigBoxW = 180;
-      const sigBoxX = margin + contentW - sigBoxW;
-      const sigBoxY = currentY;
-
-      doc.strokeColor(COLORS.primary).lineWidth(1)
-        .moveTo(sigBoxX + 10, sigBoxY + 28)
-        .lineTo(sigBoxX + sigBoxW - 10, sigBoxY + 28)
-        .stroke();
-
-      doc.fillColor(COLORS.primary).fontSize(9).font('Helvetica-Bold')
-        .text('Admin Signature', sigBoxX, sigBoxY + 32, { width: sigBoxW, align: 'center' });
-      doc.fillColor(COLORS.textMuted).fontSize(7.5).font('Helvetica')
-        .text('Authorized Signatory', sigBoxX, sigBoxY + 44, { width: sigBoxW, align: 'center' });
-
-      // ── 10. BOTTOM FOOTER ──
+      // ── 8. BOTTOM FOOTER ──
       const footerY = doc.page.height - margin - 20;
       doc.strokeColor(COLORS.line).lineWidth(0.5)
         .moveTo(margin, footerY - 6)

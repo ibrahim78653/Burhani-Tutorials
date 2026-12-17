@@ -5,8 +5,13 @@ const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
   const [admin, setAdmin] = useState(() => {
-    const stored = localStorage.getItem('bt_admin_user');
-    return stored ? JSON.parse(stored) : null;
+    try {
+      const stored = localStorage.getItem('bt_admin_user');
+      return stored ? JSON.parse(stored) : null;
+    } catch {
+      localStorage.removeItem('bt_admin_user');
+      return null;
+    }
   });
   const [loading, setLoading] = useState(true);
 

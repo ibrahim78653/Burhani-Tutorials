@@ -17,6 +17,9 @@ const feeRoutes = require('./routes/fees');
 
 const app = express();
 
+// Trust reverse proxy headers (required for accurate IP rate-limiting in production)
+app.set('trust proxy', 1);
+
 // Ensure uploads directory and subdirectories exist
 const uploadsDir = path.join(__dirname, '../uploads');
 const receiptsDir = path.join(uploadsDir, 'receipts');
@@ -31,8 +34,25 @@ app.use(helmet({
     ? { maxAge: 31536000, includeSubDomains: true, preload: true }
     : false,
 }));
+const allowedOrigins = (process.env.CLIENT_URL || 'http://localhost:5173')
+  .split(',')
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+if (process.env.NODE_ENV !== 'production') {
+  for (const devOrigin of ['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:5000']) {
+    if (!allowedOrigins.includes(devOrigin)) allowedOrigins.push(devOrigin);
+  }
+}
+
 app.use(cors({
-  origin: process.env.CLIENT_URL || 'http://localhost:5173',
+  origin(origin, callback) {
+    // Allow same-origin / non-browser requests (no Origin header) and whitelisted origins
+    if (!origin || allowedOrigins.includes(origin)) {
+      return callback(null, true);
+    }
+    return callback(new Error(`CORS blocked for origin: ${origin}`));
+  },
   credentials: true,
 }));
 app.use(express.json({ limit: '2mb' }));
@@ -135,9 +155,9 @@ app.use((err, req, res, next) => {
 // Connect DB then start
 const PORT = process.env.PORT || 5000;
 mongoose.connect(process.env.MONGODB_URI)
-  .then(() => {
+  .then(async () => {
     console.log('✅ MongoDB connected');
-    require('./scripts/seedAdmin')();
+    await require('./scripts/seedAdmin')();
     app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
   })
   .catch(err => {

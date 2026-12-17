@@ -1263,57 +1263,8 @@ select.form-control:focus {
 
 .a4-remarks-row strong { color: #000000; }
 
-/* ── BOTTOM SECTION ── */
-.a4-bottom-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  padding: 14px 16px;
-  gap: 16px;
-}
-
-.a4-terms-box {
-  flex: 1;
-  font-size: 0.68rem;
-  color: #000000;
-  line-height: 1.6;
-  padding: 8px 10px;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
-  border-radius: 6px;
-}
-
-.a4-terms-box strong {
-  color: #475569;
-  font-size: 0.72rem;
-}
-
-.a4-signature-box {
-  width: 140px;
-  text-align: center;
-  flex-shrink: 0;
-}
-
-@media (min-width: 640px) {
-  .a4-signature-box { width: 160px; }
-}
-
-.a4-signature-line {
-  height: 1px;
-  background: #0f172a;
-  margin-bottom: 6px;
-  width: 100%;
-}
-
-.a4-signature-label {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #0f172a;
-}
-
-.a4-signature-sub {
-  font-size: 0.65rem;
-  color: #000000;
+.a4-document > :last-child {
+  border-bottom: none;
 }
 
 /* ── DELETE DIALOG ── */

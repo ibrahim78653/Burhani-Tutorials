@@ -310,19 +310,12 @@ router.get('/:id/pdf', async (req, res) => {
     }
 
     const { download } = req.query;
-    const filePath = path.join(receiptsDir, receipt.pdfStoredName);
-
-    // If PDF file exists, stream it directly
-    if (fs.existsSync(filePath)) {
-      res.setHeader('Content-Type', 'application/pdf');
-      const disposition = download === '1' ? 'attachment' : 'inline';
-      res.setHeader('Content-Disposition', `${disposition}; filename="${receipt.pdfFileName}"`);
-      return res.sendFile(filePath);
-    }
-
-    // If file was missing from storage, re-generate dynamically
     const buffer = await generateFeeReceiptPDFBuffer(receipt);
-    fs.writeFileSync(filePath, buffer);
+
+    if (receipt.pdfStoredName) {
+      const filePath = path.join(receiptsDir, receipt.pdfStoredName);
+      fs.writeFileSync(filePath, buffer);
+    }
 
     res.setHeader('Content-Type', 'application/pdf');
     const disposition = download === '1' ? 'attachment' : 'inline';

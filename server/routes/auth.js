@@ -27,6 +27,7 @@ router.post('/login', async (req, res) => {
 
     res.json({ success: true, token, admin: { username: admin.username } });
   } catch (err) {
+    console.error('Admin login error:', err);
     res.status(500).json({ success: false, message: 'Server error' });
   }
 });

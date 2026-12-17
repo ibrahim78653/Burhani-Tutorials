@@ -151,20 +151,6 @@ function ReceiptSheet({ data, isFormData = false }) {
           <strong>Remarks:</strong> {data.remarks}
         </div>
       )}
-
-      {/* Bottom section */}
-      <div className="a4-bottom-section">
-        <div className="a4-terms-box">
-          <strong>Terms &amp; Conditions:</strong><br />
-          • Fees once paid are non-refundable and non-transferable under any circumstances.<br />
-          • Manually recorded and issued by Burhani Tutorials administration.
-        </div>
-        <div className="a4-signature-box">
-          <div className="a4-signature-line" />
-          <div className="a4-signature-label">Admin Signature</div>
-          <div className="a4-signature-sub">Authorized Signatory</div>
-        </div>
-      </div>
     </div>
   );
 }

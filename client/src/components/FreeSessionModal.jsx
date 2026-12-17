@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import API from '../utils/api';
 import toast from 'react-hot-toast';
 import { BRANCHES } from '../data/instituteData';
 import { formatWhatsAppFreeSessionMessage, openWhatsAppChat } from '../utils/whatsapp';
@@ -66,7 +66,7 @@ export default function FreeSessionModal({ isOpen, onClose, initialBranch = '', 
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/free-sessions', {
+      const response = await API.post('/free-sessions', {
         ...formData,
         phone: cleanPhone,
       });

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import axios from 'axios';
+import API from '../utils/api';
 import toast from 'react-hot-toast';
 import { BRANCHES } from '../data/instituteData';
 import { formatWhatsAppAppointmentMessage, openWhatsAppChat } from '../utils/whatsapp';
@@ -77,7 +77,7 @@ export default function AppointmentModal({ isOpen, onClose, initialBranch = '', 
     setLoading(true);
 
     try {
-      const response = await axios.post('/api/appointments', {
+      const response = await API.post('/appointments', {
         ...formData,
         phone: cleanPhone,
       });
